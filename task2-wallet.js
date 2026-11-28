@@ -18,7 +18,31 @@
 
 class Wallet {
   // ваш код здесь
+  #money = 0
+  constructor(owner,money){
+    this.owner = owner
+  }
+  get money(){
+    return this.#money
+  }
+  add(amount){
+    if(amount <= 0){
+      throw new Error(`Сумма должна быть положительной`)
+    }
+    return this.#money += amount
+  }
+  spend(amount){
+    if(amount <= 0){
+      throw new Error(`Сумма должна быть положительной`)
+    }
+    if(amount > this.#money){
+      throw new Error(`Не хватает денег`)
+    }
+    return this.#money -= amount
+  }
+  
 }
+const wallet = new Wallet('Аня');
 
 // ===== Проверки — не меняйте код ниже =====
 const show = v => JSON.stringify(v, (k, x) => (x === undefined ? 'undefined' : x));

@@ -18,6 +18,28 @@
 
 // ваш код здесь
 
+const playlist = {
+  tracks: [],
+
+  add(title,artist){
+    this.tracks.push({title:title,artist:artist})
+  },
+  count(){
+    return this.tracks.length
+  },
+  clear(){
+    this.tracks = []
+  },
+  byArtist(artist){
+    let filtred = this.tracks.filter(track => track.artist === artist)
+    let result = filtred.map(track => track.title)
+    return result
+  }
+}
+
+playlist.add("Моя волна","Кино")
+
+
 
 
 // ===== Проверки — не меняйте код ниже =====

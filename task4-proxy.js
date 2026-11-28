@@ -2,7 +2,7 @@
   Задание 4. Proxy (ловушки get и set)
  
   А. withDefaults(target, defaults) — при чтении: если свойство есть в target,
-     вернуть его, если нет — вернуть значение из defaults.
+     вернуть его, если нет — вернуть значение из defaults. 
  
        const config = withDefaults({ host: 'localhost' }, { host: '0.0.0.0', port: 3000 });
        config.host;  // 'localhost'
@@ -23,7 +23,10 @@
 function withDefaults(target, defaults) {
   return new Proxy(target, {
     get(target, prop) {
-      // ваш код здесь
+      if(!(prop in target)){return defaults[prop]
+      }else{
+        return target[prop]
+      }
     },
   });
 }
@@ -31,7 +34,11 @@ function withDefaults(target, defaults) {
 function onlyPositive(target) {
   return new Proxy(target, {
     set(target, prop, value) {
-      // ваш код здесь
+      if(!(value > 0 && typeof value === "number")){
+        return false
+      }else{
+        return target[prop] = value
+      }
     },
   });
 }
